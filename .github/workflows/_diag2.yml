@@ -1,0 +1,13 @@
+name: diag-macos-latest
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: 'runner label'
+        required: true
+        default: 'macos-latest'
+jobs:
+  t:
+    runs-on: ${{ github.event.inputs.label }}
+    steps:
+      - run: echo "MACOS_RUNNER_OK $(sw_vers 2>/dev/null || uname -a)"
