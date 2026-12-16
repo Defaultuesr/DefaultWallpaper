@@ -46,10 +46,10 @@ struct SettingsView: View {
             }
             Section("通用") {
                 Toggle("沉浸式全屏", isOn: $fullscreen)
-                Button { /* 清除缓存 */ } label { Label("清除缓存", systemImage: "trash") }
+                Button { /* 清除缓存 */ } label: { Label("清除缓存", systemImage: "trash") }
             }
             Section("关于") {
-                Button { showMarketInfo = true } label {
+                Button { showMarketInfo = true } label: {
 
                     HStack {
                         Label("关于 DefaultWallpaper", systemImage: "info.circle")

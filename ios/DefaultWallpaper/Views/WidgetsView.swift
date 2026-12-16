@@ -43,7 +43,7 @@ struct WidgetsView: View {
                             Image(systemName: "square.grid.2x2").foregroundStyle(Color.accentColor)
                             Text(name)
                             Spacer()
-                            Button { remove(name) } label { Image(systemName: "trash").foregroundStyle(.red) }
+                            Button { remove(name) } label: { Image(systemName: "trash").foregroundStyle(.red) }
                         }
                     }
                 }

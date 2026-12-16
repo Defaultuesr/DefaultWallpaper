@@ -73,9 +73,9 @@ struct HomeView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
-                    Button { showMarket = true } label { Image(systemName: "globe") }
-                    Button { showSearch.toggle() } label { Image(systemName: "magnifyingglass") }
-                    Button { refresh() } label { Image(systemName: "arrow.clockwise") }
+                    Button { showMarket = true } label: { Image(systemName: "globe") }
+                    Button { showSearch.toggle() } label: { Image(systemName: "magnifyingglass") }
+                    Button { refresh() } label: { Image(systemName: "arrow.clockwise") }
                 }
             }
         }

@@ -31,7 +31,7 @@ struct DetailView: View {
             if showUI {
                 VStack {
                     HStack {
-                        Button { dismiss() } label {
+                        Button { dismiss() } label: {
                             Image(systemName: "chevron.left").font(.title2).padding(10)
                                 .background(.black.opacity(0.4), in: Circle()).foregroundStyle(.white)
                         }
