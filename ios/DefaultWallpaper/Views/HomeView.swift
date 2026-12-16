@@ -22,10 +22,10 @@ struct HomeView: View {
         }
         if !query.isEmpty {
             let q = query.lowercased()
-            arr = arr.filter {
-                $0.title.lowercased().contains(q) ||
-                $0.copyright.lowercased().contains(q) ||
-                (markets.first { $0.code == $0.market }?.label.contains(query) ?? false)
+            arr = arr.filter { w in
+                w.title.lowercased().contains(q) ||
+                w.copyright.lowercased().contains(q) ||
+                (markets.first { $0.code == w.market }?.label.contains(query) ?? false)
             }
         }
         return arr

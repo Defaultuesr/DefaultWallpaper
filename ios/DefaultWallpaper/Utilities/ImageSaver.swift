@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import Photos
 
 /// 原生保存到相册（Photos 框架）

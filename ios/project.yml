@@ -11,9 +11,9 @@ targets:
     sources:
       - path: DefaultWallpaper
         excludes:
-          - DefaultWallpaper/DefaultWallpaperWidget
-          - DefaultWallpaper/Info.plist
-          - DefaultWallpaper/DefaultWallpaper.entitlements
+          - DefaultWallpaperWidget
+          - Info.plist
+          - DefaultWallpaper.entitlements
       - path: DefaultWallpaper/thumbs
         type: folder
       - path: DefaultWallpaper/markets
