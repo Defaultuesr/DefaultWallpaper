@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DefaultWallpaper</string>
+    <string name="widget_name">每日壁纸</string>
+    <string name="widget_description">每天一张精美壁纸</string>
+</resources>

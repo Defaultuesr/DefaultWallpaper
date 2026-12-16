@@ -1,0 +1,38 @@
+{
+  "27220475": {
+    "name": "湖泊日落云海",
+    "url": "https://videos.pexels.com/video-files/27220475/12097119_3840_2160_30fps.mp4",
+    "source": "Pexels",
+    "local": "assets/videos/live_27220475.mp4"
+  },
+  "10395606": {
+    "name": "阳光透过树叶",
+    "url": "https://videos.pexels.com/video-files/10395606/10395606-hd_1080_1920_24fps.mp4",
+    "source": "Pexels",
+    "local": "assets/videos/live_10395606.mp4"
+  },
+  "32160875": {
+    "name": "草原日落",
+    "url": "https://videos.pexels.com/video-files/32160875/13713327_1080_1920_30fps.mp4",
+    "source": "Pexels",
+    "local": "assets/videos/live_32160875.mp4"
+  },
+  "33746474": {
+    "name": "宁静湖畔日落",
+    "url": "https://videos.pexels.com/video-files/33746474/14327369_3840_2160_24fps.mp4",
+    "source": "Pexels",
+    "local": "assets/videos/live_33746474.mp4"
+  },
+  "39416950": {
+    "name": "暮色山景",
+    "url": "https://videos.pexels.com/video-files/39416950/16783384_1920_1080_30fps.mp4",
+    "source": "Pexels",
+    "local": "assets/videos/live_39416950.mp4"
+  },
+  "32558806": {
+    "name": "夏日森林河流",
+    "url": "https://videos.pexels.com/video-files/32558806/13884248_1080_1920_60fps.mp4",
+    "source": "Pexels",
+    "local": "assets/videos/live_32558806.mp4"
+  }
+}

@@ -1,0 +1,32 @@
+# Gradle / Kotlin / Android
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Xcode (generated project is created in CI by XcodeGen)
+ios/*.xcodeproj/xcuserdata/
+ios/*.xcodeproj/project.xcworkspace/xcuserdata/
+ios/*.xcworkspace/xcuserdata/
+ios/DefaultWallpaper.xcodeproj/project.xcworkspace/
+ios/DefaultWallpaper.xcodeproj/xcshareddata/
+DerivedData/
+
+# Build products
+*.xcarchive
+*.ipa
+*.apk
+build/
+dist/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Node (legacy)
+node_modules/
