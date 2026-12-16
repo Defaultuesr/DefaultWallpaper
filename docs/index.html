@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6750A4" />
+  <meta name="description" content="DefaultWallpaper — 每日精选壁纸应用，纯原生 Android Compose + iOS SwiftUI，Material 3 Expressive 设计。" />
+  <title>DefaultWallpaper · 每日壁纸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 动态主题色 SVG 渐变 -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="heroFallback" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="var(--m3-primary)" />
+        <stop offset="1" stop-color="var(--m3-tertiary)" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- ============ TOP APP BAR ============ -->
+    <header class="top-bar" id="topBar">
+      <div class="top-bar__inner">
+        <button class="icon-btn" id="menuBtn" aria-label="菜单">
+          <span class="msym">menu</span>
+        </button>
+        <div class="top-bar__title">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Default<span>Wallpaper</span></span>
+        </div>
+        <div class="top-bar__actions">
+          <button class="icon-btn" id="themeBtn" aria-label="切换深浅色" title="切换深浅色">
+            <span class="msym" id="themeIcon">dark_mode</span>
+          </button>
+          <button class="icon-btn" id="searchToggle" aria-label="搜索">
+            <span class="msym">search</span>
+          </button>
+          <button class="avatar-btn" id="githubBtn" aria-label="GitHub" title="在 GitHub 查看">
+            <span class="msym">code</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ SEARCH BAR ============ -->
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-bar">
+        <span class="msym">search</span>
+        <input type="search" id="searchInput" placeholder="搜索壁纸、自然、城市…" autocomplete="off" />
+        <button class="icon-btn search-voice" id="voiceBtn" aria-label="语音搜索" title="语音搜索"><span class="msym">mic</span></button>
+        <button class="icon-btn search-clear" id="searchClear" aria-label="清除"><span class="msym">close</span></button>
+      </div>
+    </div>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="content" id="content">
+
+      <!-- ---------- DISCOVER ---------- -->
+      <section class="page" id="page-discover">
+        <!-- Hero -->
+        <div class="hero" id="hero">
+          <div class="hero__media" id="heroMedia"></div>
+          <div class="hero__scrim"></div>
+          <div class="hero__content">
+            <div class="hero__eyebrow"><span class="live-dot"></span> 今日精选 · <span id="heroDate">今天</span></div>
+            <h1 class="hero__title" id="heroTitle">每日壁纸</h1>
+            <p class="hero__desc" id="heroDesc">为你精选今日最美壁纸</p>
+            <div class="hero__actions">
+              <button class="btn btn--tonal" id="heroPreview"><span class="msym">visibility</span> 预览</button>
+              <button class="btn btn--filled" id="heroDownload"><span class="msym">download</span> 下载</button>
+            </div>
+          </div>
+          <div class="hero__pager" id="heroPager"></div>
+        </div>
+
+        <!-- Download App banner -->
+        <div class="download-banner">
+          <div class="download-banner__icon"><span class="msym">download_for_offline</span></div>
+          <div class="download-banner__text">
+            <div class="download-banner__title">把每日壁纸装进口袋</div>
+            <div class="download-banner__sub">纯原生应用 · Android 与 iOS 双平台</div>
+          </div>
+          <button class="btn btn--filled download-banner__btn" id="downloadAppBtn"><span class="msym">android</span> 获取 App</button>
+        </div>
+
+        <!-- Section header -->
+        <div class="section-head">
+          <h2 class="section-title">发现壁纸</h2>
+          <span class="section-count" id="wallpaperCount"></span>
+        </div>
+
+        <!-- Filter chips -->
+        <div class="chips" id="chips">
+          <button class="chip is-active" data-filter="all">全部</button>
+          <button class="chip" data-filter="static">静态</button>
+          <button class="chip" data-filter="dynamic">动态</button>
+          <button class="chip" data-filter="favorite">我的收藏</button>
+          <button class="chip" data-filter="zh-CN">中国</button>
+          <button class="chip" data-filter="en-US">美国</button>
+          <button class="chip" data-filter="ja-JP">日本</button>
+          <button class="chip" data-filter="en-GB">英国</button>
+          <button class="chip" data-filter="de-DE">德国</button>
+          <button class="chip" data-filter="fr-FR">法国</button>
+        </div>
+
+        <!-- Wallpaper grid -->
+        <div class="wall-grid" id="wallGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="msym">favorite_border</span>
+          <p>还没有收藏，去探索页点个爱心吧</p>
+        </div>
+      </section>
+
+      <!-- ---------- WIDGETS ---------- -->
+      <section class="page" id="page-widgets" hidden>
+        <div class="page-intro">
+          <h1 class="display-title">小组件</h1>
+          <p class="page-intro__sub">把每日壁纸装点在你的主屏幕</p>
+        </div>
+        <div class="widget-showcase">
+          <div class="widget-preview widget-preview--small">
+            <div class="widget-preview__img" style="--wi:0"></div>
+            <div class="widget-preview__scrim"></div>
+            <div class="widget-preview__label"><span class="msym">photo</span> 每日壁纸</div>
+          </div>
+          <div class="widget-preview widget-preview--medium">
+            <div class="widget-preview__img" style="--wi:1"></div>
+            <div class="widget-preview__scrim"></div>
+            <div class="widget-preview__label"><span class="msym">photo</span> 每日壁纸</div>
+            <div class="widget-preview__desc">每天一张精美壁纸</div>
+          </div>
+          <div class="widget-preview widget-preview--large">
+            <div class="widget-preview__img" style="--wi:2"></div>
+            <div class="widget-preview__scrim"></div>
+            <div class="widget-preview__label"><span class="msym">photo</span> 每日壁纸</div>
+            <div class="widget-preview__desc">每天一张精美壁纸</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card__icon"><span class="msym">widgets</span></div>
+          <div>
+            <h3>三种尺寸</h3>
+            <p>支持小、中、大三种桌面小组件，通过 App Group 与 App 共享每日壁纸数据，每 3 小时自动刷新时间线。</p>
+          </div>
+        </div>
+        <button class="btn btn--filled btn--block" id="widgetsDownloadBtn"><span class="msym">download</span> 下载 App 以启用小组件</button>
+      </section>
+
+      <!-- ---------- FAVORITES ---------- -->
+      <section class="page" id="page-favorites" hidden>
+        <div class="page-intro">
+          <h1 class="display-title">收藏</h1>
+          <p class="page-intro__sub" id="favCount">你喜爱的壁纸都在这里</p>
+        </div>
+        <div class="wall-grid" id="favGrid"></div>
+        <div class="empty-state" id="favEmpty">
+          <span class="msym">favorite_border</span>
+          <p>还没有收藏，去探索页点个爱心吧</p>
+        </div>
+      </section>
+
+      <!-- ---------- SETTINGS ---------- -->
+      <section class="page" id="page-settings" hidden>
+        <div class="page-intro">
+          <h1 class="display-title">设置</h1>
+          <p class="page-intro__sub">个性化你的 DefaultWallpaper</p>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group__title">主题配色</div>
+          <div class="seed-grid" id="seedGrid"></div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group__title">外观</div>
+          <div class="setting-row">
+            <div class="setting-row__icon"><span class="msym">dark_mode</span></div>
+            <div class="setting-row__label">深色模式</div>
+            <button class="switch" id="darkSwitch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-row__icon"><span class="msym">fullscreen</span></div>
+            <div class="setting-row__label">沉浸式全屏</div>
+            <button class="switch is-on" id="fullSwitch" role="switch" aria-checked="true"><span class="switch__thumb"></span></button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-row__icon"><span class="msym">slideshow</span></div>
+            <div class="setting-row__label">自动轮播</div>
+            <button class="switch" id="slideSwitch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group__title">下载</div>
+          <a class="setting-row setting-row--link" href="https://github.com/Defaultuesr/DefaultWallpaper/releases" target="_blank" rel="noopener">
+            <div class="setting-row__icon"><span class="msym">android</span></div>
+            <div class="setting-row__label">Android APK</div>
+            <span class="setting-row__value">v2.0</span>
+            <span class="msym setting-row__arrow">open_in_new</span>
+          </a>
+          <a class="setting-row setting-row--link" href="https://github.com/Defaultuesr/DefaultWallpaper/releases" target="_blank" rel="noopener">
+            <div class="setting-row__icon"><span class="msym">apple</span></div>
+            <div class="setting-row__label">iOS IPA</div>
+            <span class="setting-row__value">v2.0</span>
+            <span class="msym setting-row__arrow">open_in_new</span>
+          </a>
+          <a class="setting-row setting-row--link" href="https://github.com/Defaultuesr/DefaultWallpaper" target="_blank" rel="noopener">
+            <div class="setting-row__icon"><span class="msym">code</span></div>
+            <div class="setting-row__label">源代码仓库</div>
+            <span class="msym setting-row__arrow">open_in_new</span>
+          </a>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group__title">关于</div>
+          <div class="about-card">
+            <span class="brand-mark brand-mark--lg"></span>
+            <h3>DefaultWallpaper</h3>
+            <p>版本 2.0 · 纯原生实现</p>
+            <p>Android Jetpack Compose + iOS SwiftUI</p>
+            <p>Material 3 Expressive 设计</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ BOTTOM NAV ============ -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item is-active" data-page="discover">
+        <span class="msym">explore</span><span class="nav-label">发现</span>
+      </button>
+      <button class="nav-item" data-page="widgets">
+        <span class="msym">widgets</span><span class="nav-label">小组件</span>
+      </button>
+      <button class="nav-item" data-page="favorites">
+        <span class="msym">favorite</span><span class="nav-label">收藏</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span class="msym">settings</span><span class="nav-label">设置</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============ DETAIL SHEET ============ -->
+  <div class="sheet-backdrop" id="detailBackdrop" hidden></div>
+  <div class="detail-sheet" id="detailSheet" hidden>
+    <div class="detail-sheet__media" id="detailMedia"></div>
+    <div class="detail-sheet__scrim"></div>
+    <button class="detail-sheet__close" id="detailClose" aria-label="关闭"><span class="msym">close</span></button>
+    <div class="detail-sheet__content">
+      <div class="detail-sheet__eyebrow" id="detailType">静态壁纸</div>
+      <h2 class="detail-sheet__title" id="detailTitle">壁纸标题</h2>
+      <p class="detail-sheet__copyright" id="detailCopyright"></p>
+      <div class="detail-actions">
+        <button class="detail-action" id="detailFav"><span class="msym">favorite_border</span><span>收藏</span></button>
+        <button class="detail-action" id="detailSet"><span class="msym">wallpaper</span><span>设为壁纸</span></button>
+        <button class="detail-action" id="detailShare"><span class="msym">share</span><span>分享</span></button>
+        <button class="detail-action detail-action--primary" id="detailDownload"><span class="msym">download</span><span>下载</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DOWNLOAD SHEET (GitHub) ============ -->
+  <div class="sheet-backdrop" id="downloadBackdrop" hidden></div>
+  <div class="dialog" id="downloadDialog" hidden>
+    <div class="dialog__handle"></div>
+    <h2 class="dialog__title">下载 App</h2>
+    <p class="dialog__sub">从 GitHub Releases 获取最新版本</p>
+    <a class="download-option" href="https://github.com/Defaultuesr/DefaultWallpaper/releases/download/v2.0/DefaultWallpaper-v2.0-native.apk" download>
+      <div class="download-option__icon download-option__icon--android"><span class="msym">android</span></div>
+      <div class="download-option__text"><strong>Android APK</strong><span>原生版 · 32 MB · v2.0</span></div>
+      <span class="msym download-option__arrow">download</span>
+    </a>
+    <a class="download-option" href="https://github.com/Defaultuesr/DefaultWallpaper/releases/download/v2.0/DefaultWallpaper-v2.0-native.ipa" download>
+      <div class="download-option__icon download-option__icon--ios"><span class="msym">apple</span></div>
+      <div class="download-option__text"><strong>iOS IPA</strong><span>未签名 · 19 MB · v2.0</span></div>
+      <span class="msym download-option__arrow">download</span>
+    </a>
+    <a class="download-option" href="https://github.com/Defaultuesr/DefaultWallpaper/releases" target="_blank" rel="noopener">
+      <div class="download-option__icon download-option__icon--gh"><span class="msym">code</span></div>
+      <div class="download-option__text"><strong>查看所有版本</strong><span>github.com/Defaultuesr/DefaultWallpaper</span></div>
+      <span class="msym download-option__arrow">open_in_new</span>
+    </a>
+  </div>
+
+  <!-- ============ DRAWER ============ -->
+  <div class="sheet-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer__head">
+      <span class="brand-mark brand-mark--lg"></span>
+      <div><strong>DefaultWallpaper</strong><span>每日精选壁纸</span></div>
+    </div>
+    <button class="drawer__item" data-page="discover"><span class="msym">explore</span>发现壁纸</button>
+    <button class="drawer__item" data-page="widgets"><span class="msym">widgets</span>小组件</button>
+    <button class="drawer__item" data-page="favorites"><span class="msym">favorite</span>我的收藏</button>
+    <button class="drawer__item" data-page="settings"><span class="msym">settings</span>设置</button>
+    <div class="drawer__divider"></div>
+    <button class="drawer__item" id="drawerDownload"><span class="msym">download</span>下载 App</button>
+    <a class="drawer__item" href="https://github.com/Defaultuesr/DefaultWallpaper" target="_blank" rel="noopener"><span class="msym">code</span>GitHub 仓库</a>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
