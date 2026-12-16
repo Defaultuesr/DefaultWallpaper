@@ -24,6 +24,10 @@ targets:
         type: folder
     info:
       path: DefaultWallpaper/Info.plist
+      properties:
+        CFBundleShortVersionString: "2.0"
+        CFBundleVersion: "3"
+        CFBundleDisplayName: DefaultWallpaper
     entitlements:
       path: DefaultWallpaper/DefaultWallpaper.entitlements
     settings:
