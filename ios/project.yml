@@ -1,11 +1,8 @@
-# XcodeGen 工程描述 —— 在 CI 中由 XcodeGen 生成 DefaultWallpaper.xcodeproj
-# 生成命令: xcodegen generate --spec ios/project.yml --project ios/DefaultWallpaper.xcodeproj
 name: DefaultWallpaper
 options:
   bundleIdPrefix: com.defaultwallpaper
   deploymentTarget:
-    iOS: '17.0'
-  groupSortPosition: top
+    iOS: "17.0"
 
 targets:
   DefaultWallpaper:
@@ -14,10 +11,9 @@ targets:
     sources:
       - path: DefaultWallpaper
         excludes:
-          - DefaultWallpaperWidget
-          - Info.plist
-          - DefaultWallpaper.entitlements
-      # 资源以 folder reference 打包，保留子目录结构，供 Bundle.main 读取
+          - DefaultWallpaper/DefaultWallpaperWidget
+          - DefaultWallpaper/Info.plist
+          - DefaultWallpaper/DefaultWallpaper.entitlements
       - path: DefaultWallpaper/thumbs
         type: folder
       - path: DefaultWallpaper/markets
@@ -37,13 +33,12 @@ targets:
         Release:
           PRODUCT_BUNDLE_IDENTIFIER: com.defaultwallpaper.app
       base:
-        SWIFT_VERSION: '5.0'
-        TARGETED_DEVICE_FAMILY: '1,2'
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
         CURRENT_PROJECT_VERSION: 3
         MARKETING_VERSION: 2.0
     dependencies:
       - target: DailyWallpaperWidget
-        embed: true
 
   DailyWallpaperWidget:
     type: app-extension
@@ -52,13 +47,6 @@ targets:
       - path: DefaultWallpaper/DefaultWallpaperWidget
       - path: DefaultWallpaper/Models.swift
       - path: DefaultWallpaper/Utilities/WidgetBridge.swift
-    info:
-      properties:
-        CFBundleDisplayName: DailyWallpaperWidget
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.widgetkit-extension
-    entitlements:
-      path: DefaultWallpaper/DefaultWallpaper.entitlements
     settings:
       configs:
         Debug:
@@ -66,6 +54,6 @@ targets:
         Release:
           PRODUCT_BUNDLE_IDENTIFIER: com.defaultwallpaper.app.DailyWallpaperWidget
       base:
-        SWIFT_VERSION: '5.0'
+        SWIFT_VERSION: "5.0"
         CURRENT_PROJECT_VERSION: 3
         MARKETING_VERSION: 2.0
