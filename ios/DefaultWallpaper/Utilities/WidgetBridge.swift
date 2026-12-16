@@ -6,7 +6,7 @@ class WidgetBridge {
     static let suite = "group.com.defaultwallpaper.app"
 
     func sync(_ wallpaper: Wallpaper) {
-        guard let ud = UserDefaults(suiteName: suite) else { return }
+        guard let ud = UserDefaults(suiteName: WidgetBridge.suite) else { return }
         let data = try? JSONEncoder().encode(wallpaper)
         ud.set(data, forKey: "latest_wallpaper")
         WidgetCenter.shared.reloadAllTimelines()
