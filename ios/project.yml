@@ -45,8 +45,12 @@ targets:
     platform: iOS
     sources:
       - path: DefaultWallpaper/DefaultWallpaperWidget
+        excludes:
+          - Info.plist
       - path: DefaultWallpaper/Models.swift
       - path: DefaultWallpaper/Utilities/WidgetBridge.swift
+    info:
+      path: DefaultWallpaper/DefaultWallpaperWidget/Info.plist
     settings:
       configs:
         Debug:
