@@ -10,14 +10,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.foundation.lazy.staggeredgrid.items
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -25,18 +21,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import com.defaultwallpaper.app.MainViewModel
 import com.defaultwallpaper.app.data.Wallpaper
+import com.defaultwallpaper.app.data.Markets
 import com.defaultwallpaper.app.ui.components.WallpaperCard
-import com.defaultwallpaper.app.ui.components.VideoPlayer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,7 +37,6 @@ fun HomeScreen(
 ) {
     val context = LocalContext.current
     val visible by vm.visible.collectAsState()
-    val all by vm.all.collectAsState()
     val filter by vm.filter.collectAsState()
     val query by vm.query.collectAsState()
     val favorites by vm.favorites.collectAsState()
@@ -54,7 +44,6 @@ fun HomeScreen(
     val marketCode by vm.market.collectAsState()
 
     var searchOpen by remember { mutableStateOf(false) }
-    val scroll = rememberScrollState()
 
     // 语音识别
     val speechLauncher = rememberLauncherForActivityResult(
@@ -72,27 +61,21 @@ fun HomeScreen(
         else vm.showToast("需要麦克风权限才能语音搜索")
     }
 
-    val hero = all.firstOrNull()
-
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Column {
-                        Text("DefaultWallpaper", style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            "每日精选 · ${com.defaultwallpaper.app.data.Markets.of(marketCode).label}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    Text(
+                        "壁纸",
+                        style = MaterialTheme.typography.titleLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 },
                 actions = {
-                    // 刷新
                     IconButton(onClick = { vm.refreshFromBing() }) {
                         Icon(Icons.Filled.Refresh, "刷新")
                     }
-                    // 语音搜索
                     IconButton(onClick = {
                         if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) ==
                             PackageManager.PERMISSION_GRANTED
@@ -101,7 +84,6 @@ fun HomeScreen(
                     }) {
                         Icon(Icons.Filled.Mic, "语音搜索")
                     }
-                    // 搜索展开
                     IconButton(onClick = { searchOpen = !searchOpen }) {
                         Icon(if (searchOpen) Icons.Filled.Close else Icons.Filled.Search, "搜索")
                     }
@@ -118,7 +100,7 @@ fun HomeScreen(
                 OutlinedTextField(
                     value = query,
                     onValueChange = { vm.setQuery(it) },
-                    placeholder = { Text("搜索壁纸、自然、城市…") },
+                    placeholder = { Text("搜索壁纸") },
                     leadingIcon = { Icon(Icons.Filled.Search, null) },
                     trailingIcon = {
                         if (query.isNotEmpty()) IconButton(onClick = { vm.setQuery("") }) {
@@ -126,125 +108,67 @@ fun HomeScreen(
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
 
-            if (loading && all.isEmpty()) {
+            // 分段筛选（原生 Material 3）
+            SingleChoiceSegmentedButtonRow(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            ) {
+                val items = listOf(
+                    "全部" to MainViewModel.Filter.ALL,
+                    "静态" to MainViewModel.Filter.STATIC,
+                    "动态" to MainViewModel.Filter.DYNAMIC,
+                    "收藏" to MainViewModel.Filter.FAVORITE,
+                )
+                items.forEachIndexed { index, (label, value) ->
+                    SegmentedButton(
+                        selected = filter == value,
+                        onClick = { vm.setFilter(value) },
+                        shape = SegmentedButtonDefaults.itemShape(index, items.size),
+                    ) { Text(label) }
+                }
+            }
+
+            // 地区 + 结果数
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "${Markets.of(marketCode).label} · ${visible.size} 张",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            if (loading && visible.isEmpty()) {
                 Box(Modifier.fillMaxSize(), Alignment.Center) {
                     CircularProgressIndicator()
                 }
             } else {
-                Column(Modifier.weight(1f)) {
-                    // Hero 今日精选
-                    if (query.isBlank() && filter == MainViewModel.Filter.ALL && hero != null) {
-                        HeroCard(hero!!, onClick = { onWallpaperClick(hero!!) })
-                    }
-
-                    // 筛选 chips
-                    Row(
-                        Modifier.horizontalScroll(scroll).padding(horizontal = 16.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        FilterChip("全部", filter == MainViewModel.Filter.ALL) { vm.setFilter(MainViewModel.Filter.ALL) }
-                        FilterChip("静态", filter == MainViewModel.Filter.STATIC) { vm.setFilter(MainViewModel.Filter.STATIC) }
-                        FilterChip("动态", filter == MainViewModel.Filter.DYNAMIC) { vm.setFilter(MainViewModel.Filter.DYNAMIC) }
-                        FilterChip("收藏", filter == MainViewModel.Filter.FAVORITE) { vm.setFilter(MainViewModel.Filter.FAVORITE) }
-                    }
-
-                    // 结果数
-                    Text(
-                        "${visible.size} 张壁纸" + if (query.isNotBlank()) " · 搜索「$query」" else "",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
-                    )
-
-                    // 瀑布流网格
-                    LazyVerticalStaggeredGrid(
-                        columns = StaggeredGridCells.Fixed(2),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalItemSpacing = 10.dp,
-                        modifier = Modifier.fillMaxSize(),
-                    ) {
-                        items(visible, key = { it.id }) { w ->
-                            WallpaperCard(
-                                w = w,
-                                favorite = w.id in favorites,
-                                onClick = { onWallpaperClick(w) },
-                                onFavorite = { vm.toggleFavorite(w.id) },
-                            )
-                        }
+                // 规整网格（照片 App 风格，非瀑布流）
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    items(visible, key = { it.id }) { w ->
+                        WallpaperCard(
+                            w = w,
+                            favorite = w.id in favorites,
+                            onClick = { onWallpaperClick(w) },
+                            onFavorite = { vm.toggleFavorite(w.id) },
+                        )
                     }
                 }
             }
         }
     }
-}
-
-@Composable
-private fun HeroCard(w: Wallpaper, onClick: () -> Unit) {
-    Card(
-        shape = RoundedCornerShape(28.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .height(200.dp)
-            .clickable { onClick() },
-        elevation = CardDefaults.cardElevation(4.dp),
-    ) {
-        Box(Modifier.fillMaxSize()) {
-            AsyncImage(
-                model = w.thumbUrl(),
-                contentDescription = w.title,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(
-                        listOf(Color.Transparent, Color.Black.copy(alpha = 0.72f)),
-                        startY = 80f,
-                    )
-                )
-            )
-            Surface(
-                color = MaterialTheme.colorScheme.primary,
-                shape = RoundedCornerShape(50),
-                modifier = Modifier.padding(14.dp).align(Alignment.TopStart),
-            ) {
-                Text(
-                    "今日精选",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                )
-            }
-            Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
-                Text(w.title, style = MaterialTheme.typography.titleLarge, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(
-                    w.copyright,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color.White.copy(alpha = 0.8f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun FilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = { Text(label) },
-        leadingIcon = if (selected) ({ Icon(Icons.Filled.Check, null, Modifier.size(16.dp)) }) else null,
-        shape = RoundedCornerShape(20.dp),
-    )
 }
 
 private fun startSpeech(

@@ -8,13 +8,12 @@ struct ContentView: View {
         TabView(selection: $tab) {
             NavigationStack { HomeView() }
                 .tabItem { Label("壁纸", systemImage: "photo.stack") }.tag(0)
-            NavigationStack { WidgetsView() }
-                .tabItem { Label("小组件", systemImage: "square.grid.2x2") }.tag(1)
+            NavigationStack { FavoritesView() }
+                .tabItem { Label("收藏", systemImage: "heart") }.tag(1)
             NavigationStack { SettingsView() }
                 .tabItem { Label("设置", systemImage: "gearshape") }.tag(2)
         }
         .environmentObject(store)
-        .onAppear { WidgetBridge.syncLatest() }
     }
 }
 
