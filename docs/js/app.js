@@ -7,8 +7,8 @@
   const WALLPAPERS = window.WALLPAPERS || [];
   const MARKETS = window.MARKETS || [];
   const GH_RELEASES = 'https://github.com/Defaultuesr/DefaultWallpaper/releases';
-  const APK_URL = 'https://github.com/Defaultuesr/DefaultWallpaper/releases/download/v2.0/DefaultWallpaper-v2.0-native.apk';
-  const IPA_URL = 'https://github.com/Defaultuesr/DefaultWallpaper/releases/download/v2.0/DefaultWallpaper-v2.0-native.ipa';
+  const APK_URL = 'https://github.com/Defaultuesr/DefaultWallpaper/releases/download/v2.1/DefaultWallpaper-v2.1-native.apk';
+  const IPA_URL = 'https://github.com/Defaultuesr/DefaultWallpaper/releases/download/v2.1/DefaultWallpaper-v2.1-nowidget.ipa';
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
